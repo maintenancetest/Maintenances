@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Maintenance Machine</title>
+</head>
+<body>
+<h1>Formulaire Intervention Machine</h1>
+
+<form id="maintenanceForm">
+  <label>Équipement:</label>
+  <input type="text" id="equipment" name="equipment" readonly><br><br>
+
+  <label>Type intervention:</label>
+  <select id="type" name="type">
+    <option>Inspection</option>
+    <option>Maintenance</option>
+    <option>Panne</option>
+  </select><br><br>
+
+  <label>Technicien:</label>
+  <input type="text" id="technician" name="technician" required><br><br>
+
+  <label>Commentaire:</label><br>
+  <textarea id="comment" name="comment" rows="4" cols="50"></textarea><br><br>
+
+  <button type="button" onclick="submitForm()">Envoyer</button>
+</form>
+
+<p id="status"></p>
+
+<script>
+// Récupérer le paramètre machine depuis l'URL
+const urlParams = new URLSearchParams(window.location.search);
+const machine = urlParams.get('equipment');
+if(machine){
+  document.getElementById('equipment').value = machine;
+}
+
+// Pour l'instant, on teste juste l'affichage dans la console
+function submitForm(){
+  const data = {
+    equipment: document.getElementById('equipment').value,
+    type: document.getElementById('type').value,
+    technician: document.getElementById('technician').value,
+    comment: document.getElementById('comment').value,
+    date: new Date().toISOString()
+  };
+  console.log("Données envoyées :", data);
+  document.getElementById('status').innerText = "Intervention enregistrée ! (console pour test)";
+  document.getElementById('maintenanceForm').reset();
+}
+</script>
+</body>
+</html>	Statut
